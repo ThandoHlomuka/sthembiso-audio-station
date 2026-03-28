@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sthembiso Audio Station - Professional DAW for music production">
+    <title>Sthembiso Audio Station | Professional DAW</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <header class="top-bar">
+        <div class="logo">
+            <i class="fas fa-music"></i>
+            <span>Sthembiso Audio Station</span>
+        </div>
+        <div class="transport-controls">
+            <button class="transport-btn" onclick="stopPlayback()" title="Stop">
+                <i class="fas fa-stop"></i>
+            </button>
+            <button class="transport-btn play" onclick="togglePlay()" title="Play/Pause">
+                <i class="fas fa-play"></i>
+            </button>
+            <button class="transport-btn" onclick="record()" title="Record">
+                <i class="fas fa-circle"></i>
+            </button>
+        </div>
+        <div class="time-display">
+            <span id="currentTime">00:00:00</span>
+            <span class="bpm-display">
+                <i class="fas fa-tachometer-alt"></i>
+                <span id="bpmValue">120</span> BPM
+            </span>
+        </div>
+        <div class="menu-buttons">
+            <button class="menu-btn" onclick="showPanel('mixer')"><i class="fas fa-sliders-h"></i> Mixer</button>
+            <button class="menu-btn" onclick="showPanel('synth')"><i class="fas fa-wave-square"></i> Synth</button>
+            <button class="menu-btn" onclick="showPanel('samples')"><i class="fas fa-drum"></i> Samples</button>
+            <button class="menu-btn" onclick="showPanel('effects')"><i class="fas fa-magic"></i> FX</button>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+        <!-- Left Panel - Track List -->
+        <aside class="left-panel">
+            <div class="panel-header">
+                <h3><i class="fas fa-list"></i> Tracks</h3>
+                <button class="add-btn" onclick="addTrack()" title="Add Track">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            <div class="track-list" id="trackList">
+                <!-- Tracks will be added dynamically -->
+            </div>
+        </aside>
+
+        <!-- Center - Sequencer/Timeline -->
+        <main class="sequencer">
+            <div class="timeline-ruler" id="timelineRuler">
+                <!-- Time markers -->
+            </div>
+            <div class="track-lanes" id="trackLanes">
+                <!-- Track lanes with clips -->
+            </div>
+            <div class="playhead" id="playhead"></div>
+        </main>
+
+        <!-- Right Panel - Properties -->
+        <aside class="right-panel" id="rightPanel">
+            <div class="panel-content">
+                <h3><i class="fas fa-info-circle"></i> Properties</h3>
+                <p style="color: var(--gray); text-align: center; padding: 2rem;">
+                    Select a track or clip to view properties
+                </p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Bottom Panel - Drum Machine & Piano Roll -->
+    <div class="bottom-panel">
+        <div class="panel-tabs">
+            <button class="tab active" onclick="switchTab('drums')"><i class="fas fa-drum"></i> Drum Machine</button>
+            <button class="tab" onclick="switchTab('piano')"><i class="fas fa-music"></i> Piano Roll</button>
+            <button class="tab" onclick="switchTab('keyboard')"><i class="fas fa-keyboard"></i> MIDI Keyboard</button>
+        </div>
+
+        <!-- Drum Machine -->
+        <div class="tab-content active" id="drumsTab">
+            <div class="drum-machine">
+                <div class="drum-pads">
+                    <!-- 16 drum pads -->
+                    <div class="pad-row">
+                        <div class="drum-pad" data-sound="kick" onclick="playDrum('kick')">
+                            <span>Kick</span>
+                        </div>
+                        <div class="drum-pad" data-sound="snare" onclick="playDrum('snare')">
+                            <span>Snare</span>
+                        </div>
+                        <div class="drum-pad" data-sound="hihat-closed" onclick="playDrum('hihat-closed')">
+                            <span>HiHat C</span>
+                        </div>
+                        <div class="drum-pad" data-sound="hihat-open" onclick="playDrum('hihat-open')">
+                            <span>HiHat O</span>
+                        </div>
+                        <div class="drum-pad" data-sound="clap" onclick="playDrum('clap')">
+                            <span>Clap</span>
+                        </div>
+                        <div class="drum-pad" data-sound="tom-low" onclick="playDrum('tom-low')">
+                            <span>Tom L</span>
+                        </div>
+                        <div class="drum-pad" data-sound="tom-mid" onclick="playDrum('tom-mid')">
+                            <span>Tom M</span>
+                        </div>
+                        <div class="drum-pad" data-sound="tom-high" onclick="playDrum('tom-high')">
+                            <span>Tom H</span>
+                        </div>
+                    </div>
+                    <div class="pad-row">
+                        <div class="drum-pad" data-sound="perc-1" onclick="playDrum('perc-1')">
+                            <span>Perc 1</span>
+                        </div>
+                        <div class="drum-pad" data-sound="perc-2" onclick="playDrum('perc-2')">
+                            <span>Perc 2</span>
+                        </div>
+                        <div class="drum-pad" data-sound="fx-1" onclick="playDrum('fx-1')">
+                            <span>FX 1</span>
+                        </div>
+                        <div class="drum-pad" data-sound="fx-2" onclick="playDrum('fx-2')">
+                            <span>FX 2</span>
+                        </div>
+                        <div class="drum-pad" data-sound="crash" onclick="playDrum('crash')">
+                            <span>Crash</span>
+                        </div>
+                        <div class="drum-pad" data-sound="ride" onclick="playDrum('ride')">
+                            <span>Ride</span>
+                        </div>
+                        <div class="drum-pad" data-sound="shaker" onclick="playDrum('shaker')">
+                            <span>Shaker</span>
+                        </div>
+                        <div class="drum-pad" data-sound="cowbell" onclick="playDrum('cowbell')">
+                            <span>Cowbell</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="step-sequencer">
+                    <div class="step-row" data-instrument="kick">
+                        <span class="step-label">Kick</span>
+                        <!-- 16 steps -->
+                    </div>
+                    <div class="step-row" data-instrument="snare">
+                        <span class="step-label">Snare</span>
+                    </div>
+                    <div class="step-row" data-instrument="hihat">
+                        <span class="step-label">HiHat</span>
+                    </div>
+                    <div class="step-row" data-instrument="clap">
+                        <span class="step-label">Clap</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Piano Roll -->
+        <div class="tab-content" id="pianoTab">
+            <div class="piano-roll">
+                <div class="piano-keys" id="pianoKeys">
+                    <!-- Piano keys generated by JS -->
+                </div>
+                <div class="piano-grid" id="pianoGrid">
+                    <!-- Note grid -->
+                </div>
+            </div>
+        </div>
+
+        <!-- MIDI Keyboard -->
+        <div class="tab-content" id="keyboardTab">
+            <div class="midi-keyboard" id="midiKeyboard">
+                <!-- MIDI keys generated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Mixer Modal -->
+    <div id="mixerPanel" class="side-panel">
+        <div class="panel-header">
+            <h3><i class="fas fa-sliders-h"></i> Mixer</h3>
+            <button class="close-btn" onclick="closePanel('mixer')"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="mixer-channels" id="mixerChannels">
+            <!-- Mixer channels -->
+        </div>
+    </div>
+
+    <!-- Synth Modal -->
+    <div id="synthPanel" class="side-panel">
+        <div class="panel-header">
+            <h3><i class="fas fa-wave-square"></i> Synthesizer</h3>
+            <button class="close-btn" onclick="closePanel('synth')"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="synth-controls">
+            <div class="oscillator-section">
+                <h4>Oscillators</h4>
+                <div class="osc-control">
+                    <label>Waveform</label>
+                    <select id="oscWaveform">
+                        <option value="sine">Sine</option>
+                        <option value="square">Square</option>
+                        <option value="sawtooth">Sawtooth</option>
+                        <option value="triangle">Triangle</option>
+                    </select>
+                </div>
+                <div class="osc-control">
+                    <label>Detune</label>
+                    <input type="range" id="oscDetune" min="-100" max="100" value="0">
+                </div>
+            </div>
+            <div class="filter-section">
+                <h4>Filter</h4>
+                <div class="filter-control">
+                    <label>Cutoff</label>
+                    <input type="range" id="filterCutoff" min="20" max="20000" value="1000">
+                </div>
+                <div class="filter-control">
+                    <label>Resonance</label>
+                    <input type="range" id="filterResonance" min="0" max="20" value="1">
+                </div>
+            </div>
+            <div class="envelope-section">
+                <h4>Envelope (ADSR)</h4>
+                <div class="envelope-control">
+                    <label>Attack</label>
+                    <input type="range" id="envAttack" min="0" max="2" step="0.01" value="0.1">
+                </div>
+                <div class="envelope-control">
+                    <label>Decay</label>
+                    <input type="range" id="envDecay" min="0" max="2" step="0.01" value="0.3">
+                </div>
+                <div class="envelope-control">
+                    <label>Sustain</label>
+                    <input type="range" id="envSustain" min="0" max="1" step="0.01" value="0.7">
+                </div>
+                <div class="envelope-control">
+                    <label>Release</label>
+                    <input type="range" id="envRelease" min="0" max="5" step="0.01" value="1">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Samples Modal -->
+    <div id="samplesPanel" class="side-panel">
+        <div class="panel-header">
+            <h3><i class="fas fa-drum"></i> Sample Library</h3>
+            <button class="close-btn" onclick="closePanel('samples')"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="sample-browser">
+            <div class="sample-category">
+                <h4>Drums</h4>
+                <div class="sample-list">
+                    <div class="sample-item" draggable="true">Kick 808</div>
+                    <div class="sample-item" draggable="true">Snare Trap</div>
+                    <div class="sample-item" draggable="true">HiHat Roll</div>
+                    <div class="sample-item" draggable="true">Clap House</div>
+                </div>
+            </div>
+            <div class="sample-category">
+                <h4>Loops</h4>
+                <div class="sample-list">
+                    <div class="sample-item" draggable="true">Melody Loop A</div>
+                    <div class="sample-item" draggable="true">Bass Loop B</div>
+                    <div class="sample-item" draggable="true">Drum Loop C</div>
+                </div>
+            </div>
+            <div class="sample-category">
+                <h4>One Shots</h4>
+                <div class="sample-list">
+                    <div class="sample-item" draggable="true">Piano C4</div>
+                    <div class="sample-item" draggable="true">Synth Lead</div>
+                    <div class="sample-item" draggable="true">Bass Hit</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Effects Modal -->
+    <div id="effectsPanel" class="side-panel">
+        <div class="panel-header">
+            <h3><i class="fas fa-magic"></i> Effects</h3>
+            <button class="close-btn" onclick="closePanel('effects')"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="effects-chain">
+            <div class="effect-unit">
+                <h4>Reverb</h4>
+                <div class="effect-control">
+                    <label>Room Size</label>
+                    <input type="range" min="0" max="100" value="50">
+                </div>
+                <div class="effect-control">
+                    <label>Wet/Dry</label>
+                    <input type="range" min="0" max="100" value="30">
+                </div>
+            </div>
+            <div class="effect-unit">
+                <h4>Delay</h4>
+                <div class="effect-control">
+                    <label>Time</label>
+                    <input type="range" min="0" max="1000" value="250">
+                </div>
+                <div class="effect-control">
+                    <label>Feedback</label>
+                    <input type="range" min="0" max="100" value="40">
+                </div>
+            </div>
+            <div class="effect-unit">
+                <h4>Compression</h4>
+                <div class="effect-control">
+                    <label>Threshold</label>
+                    <input type="range" min="-60" max="0" value="-20">
+                </div>
+                <div class="effect-control">
+                    <label>Ratio</label>
+                    <input type="range" min="1" max="20" value="4">
+                </div>
+            </div>
+            <div class="effect-unit">
+                <h4>EQ</h4>
+                <div class="effect-control">
+                    <label>Low</label>
+                    <input type="range" min="-12" max="12" value="0">
+                </div>
+                <div class="effect-control">
+                    <label>Mid</label>
+                    <input type="range" min="-12" max="12" value="0">
+                </div>
+                <div class="effect-control">
+                    <label>High</label>
+                    <input type="range" min="-12" max="12" value="0">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
