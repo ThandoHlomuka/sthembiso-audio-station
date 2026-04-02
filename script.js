@@ -1,3 +1,13 @@
+/* ============================================================================
+   STHEMBISO AUDIO STATION - Professional Web-Based DAW
+   Copyright (c) 2026 Thando Hlomuka. All Rights Reserved.
+   
+   This code is protected under proprietary license.
+   Unauthorized copying, distribution, or use is strictly prohibited.
+   See LICENSE file for full terms.
+   Contact: thandohlomuka8@gmail.com
+   ========================================================================== */
+
 // ==================== AUDIO ENGINE ====================
 class AudioEngine {
     constructor() {

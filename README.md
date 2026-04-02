@@ -1,8 +1,25 @@
 # 🎵 Sthembiso Audio Station
 
+[![Deploy to Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/ThandoHlomuka/sthembiso-audio-station)
+[![License: Proprietary](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)
+[![Deploy](https://github.com/ThandoHlomuka/sthembiso-audio-station/actions/workflows/vercel-deploy.yml/badge.svg)](https://github.com/ThandoHlomuka/sthembiso-audio-station/actions/workflows/vercel-deploy.yml)
+
 **Professional Web-Based DAW (Digital Audio Workstation)**
 
 A full-featured music production studio built with HTML5, CSS3, and JavaScript Web Audio API.
+
+---
+
+## ⚠️ LICENSE NOTICE
+
+**This project is protected under proprietary license.**
+
+- ❌ **No unauthorized copying, distribution, or modification**
+- ❌ **No commercial use without explicit permission**
+- ✅ **Personal viewing and study permitted**
+- ✅ **Permission requests welcome**
+
+See [LICENSE](LICENSE) for full terms. To request usage permission, contact: **thandohlomuka8@gmail.com**
 
 ---
 
